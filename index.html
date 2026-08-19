@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseTrack | Fitness Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">YOUR DAILY WELLNESS COMPANION</p>
+        <h1>Pulse<span>Track</span></h1>
+        <p id="todayLabel" class="today-label"></p>
+      </div>
+
+      <button id="resetButton" class="text-button" type="button">
+        Reset today
+      </button>
+    </header>
+
+    <section class="summary-grid" aria-label="Today's summary">
+      <article class="metric-card steps-card">
+        <div class="metric-icon">👟</div>
+        <div>
+          <p>Steps</p>
+          <h2 id="stepsValue">0</h2>
+          <span id="stepsGoalText">of 8,000 goal</span>
+        </div>
+        <div class="ring" id="stepsRing">
+          <span id="stepsPercent">0%</span>
+        </div>
+      </article>
+
+      <article class="metric-card calories-card">
+        <div class="metric-icon">⚡</div>
+        <div>
+          <p>Calories burned</p>
+          <h2 id="caloriesValue">0</h2>
+          <span id="caloriesGoalText">of 500 kcal goal</span>
+        </div>
+        <div class="ring" id="caloriesRing">
+          <span id="caloriesPercent">0%</span>
+        </div>
+      </article>
+
+      <article class="metric-card workout-card">
+        <div class="metric-icon">⏱</div>
+        <div>
+          <p>Workout time</p>
+          <h2 id="minutesValue">0 <small>min</small></h2>
+          <span id="minutesGoalText">of 45 min goal</span>
+        </div>
+        <div class="ring" id="minutesRing">
+          <span id="minutesPercent">0%</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel entry-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LOG YOUR MOVEMENT</p>
+            <h2>Add fitness activity</h2>
+          </div>
+        </div>
+
+        <form id="activityForm">
+          <div class="form-grid">
+            <label>
+              Activity date
+              <input id="activityDate" type="date" required />
+            </label>
+
+            <label>
+              Exercise type
+              <select id="exerciseType" required>
+                <option value="Walking">Walking</option>
+                <option value="Running">Running</option>
+                <option value="Cycling">Cycling</option>
+                <option value="Strength training">Strength training</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Swimming">Swimming</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label>
+              Steps
+              <input id="stepsInput" type="number" min="0" placeholder="e.g. 4500" required />
+            </label>
+
+            <label>
+              Workout time (minutes)
+              <input id="minutesInput" type="number" min="0" placeholder="e.g. 30" required />
+            </label>
+
+            <label class="full-width">
+              Calories burned
+              <input id="caloriesInput" type="number" min="0" placeholder="e.g. 250" required />
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">
+            Save activity <span>→</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="panel goals-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PERSONAL TARGETS</p>
+            <h2>Daily goals</h2>
+          </div>
+        </div>
+
+        <form id="goalsForm" class="goals-form">
+          <label>
+            Steps goal
+            <input id="stepsGoal" type="number" min="1" required />
+          </label>
+
+          <label>
+            Calories goal
+            <input id="caloriesGoal" type="number" min="1" required />
+          </label>
+
+          <label>
+            Workout goal (min)
+            <input id="minutesGoal" type="number" min="1" required />
+          </label>
+
+          <button class="secondary-button" type="submit">Update goals</button>
+        </form>
+
+        <div class="tip">
+          <span>✦</span>
+          <p>Small steps count. Aim for steady progress, not perfection.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="progress-header">
+        <div>
+          <p class="eyebrow">YOUR MOMENTUM</p>
+          <h2>Last 7 days</h2>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-steps"></i>Steps</span>
+          <span><i class="legend-calories"></i>Calories</span>
+        </div>
+      </div>
+
+      <div id="weeklyChart" class="weekly-chart"></div>
+    </section>
+
+    <section class="panel activity-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECENT ENTRIES</p>
+          <h2>Activity history</h2>
+        </div>
+
+        <p id="entryCount" class="entry-count">0 entries</p>
+      </div>
+
+      <div id="activityList" class="activity-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
